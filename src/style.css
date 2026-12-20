@@ -1,0 +1,17 @@
+* { box-sizing: border-box; margin: 0; }
+body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; padding: 24px; }
+header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.user { color: #94a3b8; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+  border-radius: 20px; padding: 6px 14px; cursor: pointer; }
+.filters button.active { background: #22c55e; color: #0f172a; border-color: #22c55e; }
+.summary { color: #94a3b8; margin-bottom: 16px; }
+.order { background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+  padding: 16px; margin-bottom: 12px; cursor: pointer; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.badge { padding: 2px 10px; border-radius: 12px; font-size: 13px; background: #334155; }
+.badge.delivered { background: #14532d; } .badge.shipping { background: #1e40af; }
+.badge.cancelled { background: #7f1d1d; } .badge.paid { background: #713f12; }
+.details { margin-top: 12px; color: #cbd5e1; border-top: 1px solid #334155; padding-top: 12px; }
+.details ul { margin: 8px 0 0 20px; }

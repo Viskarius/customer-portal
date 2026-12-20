@@ -1,0 +1,18 @@
+{ "orders": [
+  { "id": 1042, "date": "18.12.2026", "status": "shipping", "total": 8990,
+    "address": "Тверь, ул. Советская, 12", "delivery": "курьер, 21.12",
+    "items": [{ "name": "Клавиатура механическая", "qty": 1, "price": 6990 },
+              { "name": "Коврик XL", "qty": 1, "price": 2000 }] },
+  { "id": 1038, "date": "15.12.2026", "status": "delivered", "total": 15400,
+    "address": "Тверь, пр-т Ленина, 5", "delivery": "получен 17.12",
+    "items": [{ "name": "Монитор 27\"", "qty": 1, "price": 15400 }] },
+  { "id": 1051, "date": "19.12.2026", "status": "paid", "total": 3200,
+    "address": "ПВЗ, Тверь, ТЦ «Рубин»", "delivery": "ожидает сборки",
+    "items": [{ "name": "USB-хаб", "qty": 2, "price": 1600 }] },
+  { "id": 1055, "date": "20.12.2026", "status": "new", "total": 990,
+    "address": "Тверь, ул. Мира, 3", "delivery": "не выбрана",
+    "items": [{ "name": "Кабель USB-C", "qty": 1, "price": 990 }] },
+  { "id": 1029, "date": "10.12.2026", "status": "cancelled", "total": 4500,
+    "address": "—", "delivery": "отменён покупателем",
+    "items": [{ "name": "Наушники", "qty": 1, "price": 4500 }] }
+] }
