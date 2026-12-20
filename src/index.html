@@ -3,37 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Кабинет покупателя</title>
+  <title>Заявка №853933 — Кабинет покупателя</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <div id="app">
   <header>
-    <h1>Кабинет покупателя</h1>
-    <div class="user">Иван Петров · ivan@example.ru</div>
+    <div>
+      <h1>Заявка №{{ request.number }}</h1>
+      <div class="code">Код: {{ request.invoice.number }}</div>
+    </div>
+    <div class="demo-switch">
+      <label>Демо-режим:</label>
+      <select v-model="demoStatus">
+        <option value="picking">Подбор товаров</option>
+        <option value="ready">Предложение готово</option>
+        <option value="awaiting-payment">Ожидает оплаты</option>
+        <option value="paid">Оплачено</option>
+      </select>
+    </div>
   </header>
 
-  <div class="filters">
-    <button :class="{active: filter==='all'}" @click="filter='all'">Все ({{ orders.length }})</button>
-    <button v-for="(label, key) in statuses" :key="key"
-            :class="{active: filter===key}" @click="filter=key">{{ label }}</button>
-  </div>
-
-  <p class="summary">Заказов: {{ filtered.length }} · Сумма: {{ fmt(total) }}</p>
-
-  <div class="order" v-for="o in filtered" :key="o.id" @click="opened = opened===o.id ? null : o.id">
-    <div class="row">
-      <strong>Заказ №{{ o.id }}</strong>
-      <span class="badge" :class="o.status">{{ statuses[o.status] }}</span>
-      <span>{{ o.date }}</span>
-      <span>{{ fmt(o.total) }}</span>
+  <section class="requisites">
+    <div class="req-card">
+      <h3>Покупатель</h3>
+      <p><strong>{{ request.payer.name }}</strong></p>
+      <p>ИНН: {{ request.payer.inn }} · КПП: {{ request.payer.kpp }}</p>
+      <p>{{ request.payer.address }}</p>
+      <p>{{ request.payer.email }}</p>
     </div>
-    <div class="details" v-if="opened===o.id">
-      <p>Доставка: {{ o.address }} · {{ o.delivery }}</p>
-      <ul><li v-for="i in o.items">{{ i.name }} — {{ i.qty }} шт. × {{ fmt(i.price) }}</li></ul>
+    <div class="req-card">
+      <h3>Поставщик</h3>
+      <p><strong>ООО Учебный поставщик</strong></p>
+      <p>ИНН: 0000000000 · КПП: 000000000</p>
+      <p>Учебный адрес, дом 0</p>
     </div>
-  </div>
-  <p v-if="!filtered.length">Заказов с таким статусом нет.</p>
+  </section>
+
+  <section class="stepper">
+    <div class="step" v-for="(s, i) in steps" :key="i"
+         :class="{active: currentStep===i, done: currentStep>i, 'needs-action': s.needsAction && currentStep===i}">
+      <div class="step-num">{{ i+1 }}</div>
+      <div class="step-text">{{ s.label }}</div>
+    </div>
+  </section>
+
+  <section class="positions">
+    <h2>Товарные позиции</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>Ваша позиция</th>
+          <th>Предложение поставщика</th>
+          <th>Кол-во</th>
+          <th>Цена</th>
+          <th>Сумма</th>
+          <th>Срок отгрузки</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="item in request.items" :key="item.id" :class="{pending: item.status==='pending'}">
+          <td>{{ item.id }}</td>
+          <td>{{ item.clientName }}</td>
+          <td>
+            <template v-if="item.supplierName">
+              {{ item.supplierName }}
+              <div class="sku">Артикул: {{ item.supplierSku }}</div>
+            </template>
+            <span v-else class="badge-pending">В подборе</span>
+          </td>
+          <td>{{ item.quantity }} {{ item.unit }}</td>
+          <td>{{ item.unitPriceKopecks ? fmt(item.unitPriceKopecks) : '—' }}</td>
+          <td>{{ item.lineTotalKopecks ? fmt(item.lineTotalKopecks) : '—' }}</td>
+          <td>{{ item.shippingEta || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total">
+      <strong>Итого по оценённым позициям ({{ request.processedCount }} из {{ request.totalCount }}):</strong>
+      <span class="total-sum">{{ fmt(request.totalKopecks) }}</span>
+      <p class="disclaimer">⚠️ Окончательная сумма изменится после подбора позиции №10 (Тройник DN160/110 45°)</p>
+    </div>
+  </section>
+
+  <section class="invoice-section">
+    <h2>Счёт на оплату</h2>
+    <p>Статус: <span :class="'status-' + request.paymentStatus">{{ paymentLabel }}</span></p>
+    <a v-if="canDownloadInvoice" :href="'./docs/' + request.invoice.filename" download class="btn-download">
+      📄 Скачать счёт (PDF)
+    </a>
+    <p v-else class="hint">Кнопка скачивания появится, когда предложение будет готово</p>
+  </section>
 </div>
 <script src="./vendor/vue.global.prod.js"></script>
 <script src="./app.js"></script>
